@@ -1,7 +1,7 @@
 namespace workflow_composite;
 
 import std;
-import .internal.core;
+import .internal.workflow_composite_core;
 
 struct ExpandPlan {
     ok:         bool = false,
@@ -24,7 +24,7 @@ fn expand_steps(parent_steps: i64, child_steps: i64, depth: i64, max_depth: i64,
     if depth > max_depth {
         return ExpandPlan { ok: false, rc: 2, .. };
     }
-    let total = core::total_steps(parent_steps, child_steps);
+    let total = workflow_composite_core::total_steps(parent_steps, child_steps);
     if total > max_steps {
         return ExpandPlan { ok: false, rc: 3, flat_steps: total };
     }
