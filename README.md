@@ -1,6 +1,6 @@
 # k-workflow-composite
 
-K0952 · 组合步骤执行 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0952 · 组合步骤执行 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 组合步骤递归展开器，限制嵌套深度与总展开步骤上限，防止无限自引用组合动作耗尽执行器资源。
 
@@ -11,7 +11,7 @@ K0952 · 组合步骤执行 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import workflow_composite;`：
 
 ```sh
-k add kense-labs/k-workflow-composite --version "^0.1.0"
+k add kense-labs/k-workflow-composite --version "^0.1.1"
 k lock
 k audit
 ```
