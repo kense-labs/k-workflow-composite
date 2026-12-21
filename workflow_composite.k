@@ -9,7 +9,7 @@ struct ExpandPlan {
     flat_steps: i64  = 0,
 }
 
-fn composite_diagnostic(rc: i64) -> const u8[:] {
+inline fn composite_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_step_counts"; }
     if rc == 2 { return "composite_nesting_depth_exceeded"; }
@@ -17,7 +17,7 @@ fn composite_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn expand_steps(parent_steps: i64, child_steps: i64, depth: i64, max_depth: i64, max_steps: i64) -> ExpandPlan {
+inline fn expand_steps(parent_steps: i64, child_steps: i64, depth: i64, max_depth: i64, max_steps: i64) -> ExpandPlan {
     if parent_steps <= 0 || child_steps < 0 || depth < 0 || max_depth < 0 || max_steps <= 0 {
         return ExpandPlan { ok: false, rc: 1, .. };
     }
